@@ -1,0 +1,1834 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lutyens' Delhi — Editorial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --paper: #ecebe4;
+        --paper2: #e2e0d5;
+        --panel: #1a1c1b;
+        --ink: #171817;
+        --ink-soft: #4b4d49;
+        --muted: #87877c;
+        --petrol: #1f4f49;
+        --petrol-lt: #2e6b62;
+        --line: rgba(23, 24, 23, 0.15);
+        --line-soft: rgba(23, 24, 23, 0.08);
+        --disp: "Libre Caslon Display", serif;
+        --body: "Hanken Grotesk", sans-serif;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--body);
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.55;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      ::selection {
+        background: var(--petrol);
+        color: var(--paper);
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 44px;
+      }
+
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(236, 235, 228, 0.86);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .nav-in {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 22px 44px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        font-family: var(--disp);
+        font-size: 24px;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+      }
+      .logo b {
+        color: var(--petrol);
+        font-weight: 400;
+      }
+      .links {
+        display: flex;
+        gap: 34px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink-soft);
+      }
+      .links a {
+        position: relative;
+        padding: 4px 0;
+        transition: color 0.25s;
+        cursor: pointer;
+      }
+      .links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 1.5px;
+        background: var(--petrol);
+        transition: width 0.3s;
+      }
+      .links a:hover {
+        color: var(--ink);
+      }
+      .links a:hover::after {
+        width: 100%;
+      }
+      .links a.active {
+        color: var(--ink);
+      }
+      .links a.active::after {
+        width: 100%;
+      }
+      .nav-cta {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 12px 22px;
+        font-size: 13px;
+        font-weight: 500;
+        transition: 0.25s;
+        cursor: pointer;
+      }
+      .nav-cta:hover {
+        background: var(--petrol);
+      }
+      .burger {
+        display: none;
+        font-size: 24px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        color: var(--ink);
+      }
+
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+      .kick {
+        font-weight: 600;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--petrol);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--ink);
+        color: var(--paper);
+        padding: 15px 26px;
+        font-size: 13.5px;
+        font-weight: 500;
+        transition: 0.3s;
+        cursor: pointer;
+        border: none;
+      }
+      .btn:hover {
+        background: var(--petrol);
+        transform: translateY(-2px);
+      }
+      .txtlink {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        transition: gap 0.25s;
+        border-bottom: 1.5px solid var(--ink);
+        padding-bottom: 4px;
+      }
+      .txtlink:hover {
+        gap: 15px;
+        color: var(--petrol);
+        border-color: var(--petrol);
+      }
+      .arrow {
+        width: 20px;
+        height: 10px;
+      }
+
+      /* HERO */
+      .hero {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        min-height: 600px;
+        align-items: stretch;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero-l {
+        padding: 80px 44px 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        max-width: 660px;
+        margin-left: auto;
+        width: 100%;
+      }
+      .hero-l .over {
+        font-weight: 600;
+        font-size: 12.5px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .hero-l h1 {
+        font-family: var(--disp);
+        font-size: clamp(44px, 5.6vw, 80px);
+        line-height: 1.02;
+        letter-spacing: -0.01em;
+        margin: 24px 0 26px;
+      }
+      .hero-l p {
+        font-size: 17px;
+        line-height: 1.7;
+        color: var(--ink-soft);
+        max-width: 44ch;
+        margin-bottom: 36px;
+      }
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+      .hero-r {
+        position: relative;
+        overflow: hidden;
+        background: #c9c6bd;
+      }
+      .hero-r img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(0.12) contrast(1.03);
+      }
+      .hero-r .cap {
+        position: absolute;
+        left: 26px;
+        bottom: 26px;
+        background: var(--paper);
+        padding: 16px 20px;
+        max-width: 260px;
+      }
+      .hero-r .cap .t {
+        font-family: var(--disp);
+        font-size: 19px;
+        line-height: 1.15;
+      }
+      .hero-r .cap .s {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 6px;
+        letter-spacing: 0.03em;
+      }
+
+      /* LEAD + DISCIPLINES */
+      .lead {
+        padding: 110px 0 30px;
+      }
+      .lead h2 {
+        font-family: var(--disp);
+        font-size: clamp(34px, 5vw, 64px);
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+        max-width: 17ch;
+        color: var(--ink-soft);
+      }
+      .lead h2 b {
+        color: var(--ink);
+        font-weight: 400;
+      }
+      .spread {
+        padding: 10px 0 100px;
+      }
+      .disc {
+        display: grid;
+        align-items: center;
+        position: relative;
+        padding: 52px 0;
+        border-top: 1px solid var(--line);
+      }
+      .disc.one {
+        grid-template-columns: 1.1fr 0.5fr 0.35fr;
+      }
+      .disc.two {
+        grid-template-columns: 0.35fr 0.5fr 1.1fr;
+      }
+      .disc.one .body {
+        grid-column: 1;
+      }
+      .disc.one .frame {
+        grid-column: 3;
+      }
+      .disc.two .body {
+        grid-column: 3;
+      }
+      .disc.two .frame {
+        grid-column: 1;
+      }
+      .disc h3 {
+        font-family: var(--disp);
+        font-size: clamp(32px, 4.4vw, 54px);
+        line-height: 1;
+        margin: 14px 0 18px;
+      }
+      .disc p {
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--ink-soft);
+        max-width: 44ch;
+        margin-bottom: 24px;
+      }
+      .disc .frame {
+        position: relative;
+        height: 400px;
+        overflow: hidden;
+        background: #ccc;
+      }
+      .disc.one .frame {
+        margin-right: -44px;
+      }
+      .disc.two .frame {
+        margin-left: -44px;
+      }
+      .disc .frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(0.12) contrast(1.03);
+        transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .disc:hover .frame img {
+        transform: scale(1.05);
+      }
+      .disc .frame figcaption {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        background: var(--paper);
+        padding: 8px 15px;
+        font-weight: 500;
+        font-size: 12px;
+        color: var(--ink-soft);
+      }
+
+      /* RESIDENCES teaser (home) */
+      .res {
+        padding: 100px 0;
+        background: var(--paper2);
+      }
+      .res-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 44px;
+        flex-wrap: wrap;
+      }
+      .res-head h2 {
+        font-family: var(--disp);
+        font-size: clamp(30px, 4vw, 50px);
+        line-height: 1.05;
+      }
+      .rgrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+      .rcard {
+        cursor: pointer;
+      }
+      .rcard .rimg {
+        aspect-ratio: 4/3.4;
+        overflow: hidden;
+        margin-bottom: 18px;
+        background: #ccc;
+      }
+      .rcard .rimg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(0.1) contrast(1.03);
+        transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .rcard:hover .rimg img {
+        transform: scale(1.05);
+      }
+      .rcard .rtop {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .rcard h4 {
+        font-family: var(--disp);
+        font-size: 24px;
+        line-height: 1;
+      }
+      .rcard .zone {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .rcard .rspecs {
+        display: flex;
+        gap: 20px;
+        margin-top: 12px;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+      }
+      .rcard .rspecs b {
+        font-weight: 600;
+      }
+      .rcard .price {
+        font-family: var(--disp);
+        font-size: 18px;
+        margin-top: 12px;
+        color: var(--petrol);
+      }
+
+      /* STEPPER */
+      .flow {
+        padding: 110px 0;
+      }
+      .flow h2 {
+        font-family: var(--disp);
+        font-size: clamp(32px, 4.6vw, 56px);
+        line-height: 1.03;
+        max-width: 18ch;
+      }
+      .flow-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 66px;
+        margin-top: 56px;
+        align-items: start;
+      }
+      .rail {
+        position: relative;
+        padding-left: 30px;
+      }
+      .rail::before {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 14px;
+        bottom: 14px;
+        width: 1px;
+        background: var(--line);
+      }
+      .rail .fill {
+        position: absolute;
+        left: 5px;
+        top: 14px;
+        width: 1px;
+        background: var(--petrol);
+        transition: height 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+        height: 0;
+      }
+      .stage {
+        position: relative;
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 20px 0;
+        font-family: var(--disp);
+        font-size: clamp(23px, 3vw, 32px);
+        line-height: 1;
+        color: rgba(23, 24, 23, 0.34);
+        transition: color 0.3s;
+      }
+      .stage:hover {
+        color: rgba(23, 24, 23, 0.6);
+      }
+      .stage.on {
+        color: var(--ink);
+      }
+      .stage .dot {
+        position: absolute;
+        left: -30px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        transition: 0.3s;
+      }
+      .stage.on .dot {
+        background: var(--petrol);
+        border-color: var(--petrol);
+      }
+      .stage:focus-visible {
+        outline: 2px solid var(--petrol);
+        outline-offset: 4px;
+      }
+      .pane {
+        min-height: 290px;
+      }
+      .pane .step-tag {
+        font-weight: 600;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--petrol);
+      }
+      .pane h3 {
+        font-family: var(--disp);
+        font-size: clamp(26px, 3.2vw, 40px);
+        line-height: 1.06;
+        margin: 14px 0 20px;
+      }
+      .pane p {
+        font-size: 16.5px;
+        line-height: 1.75;
+        color: var(--ink-soft);
+        max-width: 48ch;
+      }
+      .pane .meta {
+        margin-top: 32px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 46px;
+      }
+      .pane .meta .v {
+        font-family: var(--disp);
+        font-size: 28px;
+        color: var(--ink);
+      }
+      .pane .meta .l {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+      .pane.swap {
+        animation: sw 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      @keyframes sw {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* PROOF */
+      .proof {
+        background: var(--panel);
+        color: var(--paper);
+        padding: 96px 0;
+      }
+      .proof .wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 70px;
+        align-items: center;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .stat {
+        background: var(--panel);
+        padding: 28px 24px;
+      }
+      .stat .v {
+        font-family: var(--disp);
+        font-size: 44px;
+        color: #dfe6e2;
+        line-height: 1;
+      }
+      .stat .l {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #9a9a90;
+        margin-top: 10px;
+      }
+      .quote {
+        font-family: var(--disp);
+        font-size: 27px;
+        line-height: 1.35;
+      }
+      .quoter {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 24px;
+      }
+      .mono {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid var(--petrol-lt);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--disp);
+        color: #9fc6bd;
+        font-size: 16px;
+      }
+      .quoter .t {
+        font-size: 13px;
+        color: #a7a79d;
+      }
+      .quoter .t b {
+        display: block;
+        color: var(--paper);
+        font-weight: 400;
+        font-family: var(--disp);
+        font-size: 16px;
+      }
+
+      /* CTA */
+      .cta {
+        padding: 120px 0;
+        text-align: center;
+      }
+      .cta h2 {
+        font-family: var(--disp);
+        font-size: clamp(38px, 6vw, 76px);
+        line-height: 1.02;
+        margin-bottom: 24px;
+      }
+      .cta p {
+        font-size: 17px;
+        color: var(--ink-soft);
+        max-width: 48ch;
+        margin: 0 auto 36px;
+        line-height: 1.7;
+      }
+
+      /* SUBPAGE header */
+      .phead {
+        padding: 78px 0 48px;
+        border-bottom: 1px solid var(--line);
+      }
+      .phead-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 26px;
+        flex-wrap: wrap;
+      }
+      .phead h1 {
+        font-family: var(--disp);
+        font-size: clamp(42px, 6vw, 76px);
+        line-height: 1.02;
+        margin-top: 18px;
+      }
+      .phead p {
+        font-size: 16.5px;
+        line-height: 1.7;
+        color: var(--ink-soft);
+        max-width: 520px;
+      }
+
+      /* RESIDENCES list page */
+      .filter {
+        display: flex;
+        gap: 10px;
+        padding: 26px 0;
+        flex-wrap: wrap;
+        border-bottom: 1px solid var(--line);
+      }
+      .chip {
+        font-size: 12.5px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 9px 18px;
+        border: 1px solid var(--line);
+        color: var(--ink-soft);
+        cursor: pointer;
+        transition: 0.25s;
+        background: none;
+      }
+      .chip:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+      .chip.on {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+      }
+      .res-list {
+        padding: 16px 0 80px;
+      }
+      .res-row {
+        display: grid;
+        grid-template-columns: 300px 1fr auto;
+        gap: 36px;
+        align-items: center;
+        padding: 30px 0;
+        border-bottom: 1px solid var(--line);
+        transition: 0.3s;
+        cursor: pointer;
+      }
+      .res-row:hover {
+        padding-left: 14px;
+      }
+      .res-row .rimg {
+        aspect-ratio: 4/3;
+        overflow: hidden;
+        background: #ccc;
+      }
+      .res-row .rimg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(0.1) contrast(1.03);
+        transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .res-row:hover .rimg img {
+        transform: scale(1.05);
+      }
+      .res-row .rname {
+        font-family: var(--disp);
+        font-size: 33px;
+        line-height: 1;
+        margin-bottom: 8px;
+        transition: color 0.25s;
+      }
+      .res-row:hover .rname {
+        color: var(--petrol);
+      }
+      .res-row .rloc {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .res-row .rspecs2 {
+        display: flex;
+        gap: 26px;
+        margin-top: 16px;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+      }
+      .res-row .rspecs2 b {
+        font-family: var(--disp);
+        font-weight: 400;
+        font-size: 16px;
+        color: var(--ink);
+      }
+      .res-row .rprice {
+        text-align: right;
+        white-space: nowrap;
+      }
+      .res-row .rprice .pv {
+        font-family: var(--disp);
+        font-size: 22px;
+      }
+      .res-row .rprice .pl {
+        font-size: 11.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      /* DESIGN STUDIO page */
+      .manifesto {
+        padding: 96px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .mani-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 60px;
+        align-items: end;
+      }
+      .manifesto p {
+        font-family: var(--disp);
+        font-size: clamp(28px, 3.6vw, 46px);
+        line-height: 1.28;
+        max-width: 16ch;
+      }
+      .manifesto .side {
+        max-width: 340px;
+        font-size: 15px;
+        line-height: 1.7;
+        color: var(--ink-soft);
+      }
+      .services {
+        padding: 90px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .svc {
+        display: grid;
+        grid-template-columns: 70px 1fr 1.1fr;
+        gap: 30px;
+        align-items: start;
+        padding: 36px 0;
+        border-top: 1px solid var(--line-soft);
+      }
+      .svc:first-of-type {
+        border-top: 1px solid var(--line);
+      }
+      .svc .sn {
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--petrol);
+        letter-spacing: 0.08em;
+      }
+      .svc h4 {
+        font-family: var(--disp);
+        font-size: 30px;
+      }
+      .svc p {
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: var(--ink-soft);
+      }
+      .project {
+        padding: 96px 0;
+      }
+      .ba {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+        margin-top: 40px;
+        background: var(--line);
+      }
+      .ba figure {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 4/3;
+      }
+      .ba img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(0.08) contrast(1.03);
+      }
+      .ba figcaption {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background: var(--paper);
+        padding: 7px 14px;
+        font-weight: 600;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--petrol);
+      }
+
+      /* OFFICE / contact */
+      .office {
+        padding: 70px 0 100px;
+      }
+      .office-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 60px;
+      }
+      .spec {
+        border-top: 1px solid var(--line);
+        max-width: 430px;
+      }
+      .spec .r {
+        display: flex;
+        justify-content: space-between;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line-soft);
+        font-size: 14px;
+      }
+      .spec .r span:first-child {
+        color: var(--muted);
+      }
+      .spec .r span:last-child {
+        font-family: var(--disp);
+        font-size: 17px;
+      }
+      .field {
+        display: block;
+        margin-bottom: 18px;
+      }
+      .field span {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        display: block;
+        margin-bottom: 8px;
+      }
+      .field input,
+      .field textarea {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid var(--line);
+        background: transparent;
+        font-family: inherit;
+        font-size: 15px;
+        color: var(--ink);
+      }
+      .field input:focus,
+      .field textarea:focus {
+        outline: none;
+        border-color: var(--petrol);
+      }
+
+      footer {
+        background: var(--panel);
+        color: #b4b4a9;
+        padding: 64px 0 36px;
+      }
+      .foot-top {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 40px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .foot-top .logo {
+        color: var(--paper);
+        font-size: 24px;
+      }
+      .foot-blurb {
+        max-width: 320px;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-top: 14px;
+      }
+      .fcol h5 {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #9fc6bd;
+        margin-bottom: 14px;
+      }
+      .fcol a {
+        display: block;
+        font-size: 14px;
+        padding: 6px 0;
+        transition: 0.25s;
+        cursor: pointer;
+      }
+      .fcol a:hover {
+        color: var(--paper);
+      }
+      .foot-bot {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 24px;
+        font-size: 12.5px;
+        color: #84847a;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+          transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (max-width: 880px) {
+        .wrap,
+        .nav-in {
+          padding-left: 22px;
+          padding-right: 22px;
+        }
+        .links {
+          display: none;
+        }
+        .burger {
+          display: block;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .hero-r {
+          min-height: 320px;
+          order: -1;
+        }
+        .hero-l {
+          padding: 48px 22px;
+        }
+        .disc.one,
+        .disc.two {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+        .disc .frame {
+          height: 260px;
+          margin: 0 !important;
+          order: 2;
+        }
+        .disc .body {
+          order: 1;
+        }
+        .rgrid {
+          grid-template-columns: 1fr;
+        }
+        .flow-grid,
+        .proof .wrap,
+        .mani-grid,
+        .office-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .foot-top {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .res-row {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .res-row .rprice {
+          text-align: left;
+        }
+        .svc {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .ba {
+          grid-template-columns: 1fr;
+        }
+        .lead,
+        .res,
+        .flow,
+        .cta,
+        .manifesto,
+        .services,
+        .project {
+          padding: 60px 0;
+        }
+        .proof {
+          padding: 64px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        * {
+          scroll-behavior: auto;
+        }
+        .pane.swap {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-in">
+        <div class="logo" data-go="home">Lutyens'<b>&thinsp;Delhi</b></div>
+        <div class="links">
+          <a data-go="home" class="active">Home</a>
+          <a data-go="residences">Residences</a>
+          <a data-go="studio">Design Studio</a>
+          <a data-go="office">The Office</a>
+        </div>
+        <div class="nav-cta" data-go="office">Enquire privately</div>
+        <button class="burger" aria-label="Menu" onclick="cycleMenu()">
+          &#9776;
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===================== HOME ===================== -->
+    <main class="page active" id="home">
+      <section class="hero">
+        <div class="hero-l">
+          <span class="over reveal">By introduction &middot; New Delhi</span>
+          <h1 class="reveal">The homes Delhi keeps to itself.</h1>
+          <p class="reveal">
+            A private property office and interiors studio, representing a
+            shortlist of the capital's finest Lutyens bungalows and estates
+            &mdash; several of them never advertised anywhere.
+          </p>
+          <div class="hero-actions reveal">
+            <a class="btn" data-go="office"
+              >Request a private viewing
+              <svg class="arrow" viewBox="0 0 20 10" fill="none">
+                <path
+                  d="M0 5h18M14 1l4 4-4 4"
+                  stroke="currentColor"
+                  stroke-width="1.3"
+                /></svg
+            ></a>
+            <a class="txtlink" data-go="residences">See the register</a>
+          </div>
+        </div>
+        <div class="hero-r reveal">
+          <img src="image-4" alt="Luxury residence interior" />
+          <div class="cap">
+            <div class="t">The Windsor House</div>
+            <div class="s">Amrita Shergill Marg &middot; now representing</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lead wrap">
+        <h2 class="reveal">
+          We find the address, <b>then design the life</b> that gets lived
+          inside it.
+        </h2>
+      </section>
+
+      <section class="spread wrap">
+        <article class="disc one reveal">
+          <div class="body">
+            <span class="kick">What we find</span>
+            <h3>Residences</h3>
+            <p>
+              A working register of the capital's rarest homes &mdash; garden
+              bungalows and gated estates, many held quietly and never listed.
+              We represent the buyer, with the discretion the transaction asks
+              for.
+            </p>
+            <span class="txtlink" data-go="residences"
+              >Enter the register
+              <svg class="arrow" viewBox="0 0 20 10" fill="none">
+                <path
+                  d="M0 5h18M14 1l4 4-4 4"
+                  stroke="currentColor"
+                  stroke-width="1.3"
+                /></svg
+            ></span>
+          </div>
+          <figure class="frame">
+            <img src="images (1).jpg" alt="Lutyens bungalow" />
+            <figcaption>Amrita Shergill Marg</figcaption>
+          </figure>
+        </article>
+        <article class="disc two reveal">
+          <figure class="frame">
+            <img src="image-2.jpg" alt="Finished interior" />
+            <figcaption>Studio project &middot; Golf Links</figcaption>
+          </figure>
+          <div class="body">
+            <span class="kick">What we make</span>
+            <h3>Design Studio</h3>
+            <p>
+              An in-house practice that carries a purchased home from keys to
+              move-in ready &mdash; reworking light and layout, then finishes
+              and furnishing, delivered as one continuous piece of work.
+            </p>
+            <span class="txtlink" data-go="studio"
+              >Inside the studio
+              <svg class="arrow" viewBox="0 0 20 10" fill="none">
+                <path
+                  d="M0 5h18M14 1l4 4-4 4"
+                  stroke="currentColor"
+                  stroke-width="1.3"
+                /></svg
+            ></span>
+          </div>
+        </article>
+      </section>
+
+      <section class="res">
+        <div class="wrap">
+          <div class="res-head reveal">
+            <div>
+              <span class="kick">The register</span>
+              <h2 style="margin-top: 14px">A few we can name in public.</h2>
+            </div>
+            <a class="txtlink" data-go="residences"
+              >View all residences
+              <svg class="arrow" viewBox="0 0 20 10" fill="none">
+                <path
+                  d="M0 5h18M14 1l4 4-4 4"
+                  stroke="currentColor"
+                  stroke-width="1.3"
+                /></svg
+            ></a>
+          </div>
+          <div class="rgrid">
+            <article class="rcard reveal" data-go="residences">
+              <div class="rimg"><img src="image-3.jpg" alt="" /></div>
+              <div class="rtop">
+                <h4>Prithviraj House</h4>
+                <span class="zone">Prithviraj Road</span>
+              </div>
+              <div class="rspecs">
+                <span><b>5</b> bed</span><span><b>14,000</b> sq ft</span
+                ><span>Heritage</span>
+              </div>
+              <div class="price">&#8377;350 Cr guide</div>
+            </article>
+            <article class="rcard reveal" data-go="residences">
+              <div class="rimg">
+                <img src="image-11.jpg" alt="" />
+              </div>
+              <div class="rtop">
+                <h4>Golf Links Residence</h4>
+                <span class="zone">Golf Links</span>
+              </div>
+              <div class="rspecs">
+                <span><b>4</b> bed</span><span><b>6,800</b> sq ft</span
+                ><span>Park-facing</span>
+              </div>
+              <div class="price">&#8377;185 Cr guide</div>
+            </article>
+            <article class="rcard reveal" data-go="residences">
+              <div class="rimg">
+                <img src="image-10.webp" alt="" />
+              </div>
+              <div class="rtop">
+                <h4>Tughlak Lane Estate</h4>
+                <span class="zone">Tughlak Road</span>
+              </div>
+              <div class="rspecs">
+                <span><b>4</b> bed</span><span><b>9,200</b> sq ft</span
+                ><span>Gardens</span>
+              </div>
+              <div class="price">On application</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="flow wrap" id="flow">
+        <div class="reveal">
+          <span class="kick">Working with us</span>
+          <h2 style="margin-top: 16px">How an engagement actually unfolds.</h2>
+        </div>
+        <div class="flow-grid">
+          <div class="rail reveal">
+            <span class="fill" id="fillH"></span>
+            <button class="stage on" data-i="0" onclick="setStage('H', 0)">
+              <span class="dot"></span>The introduction
+            </button>
+            <button class="stage" data-i="1" onclick="setStage('H', 1)">
+              <span class="dot"></span>The shortlist
+            </button>
+            <button class="stage" data-i="2" onclick="setStage('H', 2)">
+              <span class="dot"></span>The handover
+            </button>
+          </div>
+          <div class="pane reveal" id="paneH">
+            <span class="step-tag" id="Ht"></span>
+            <h3 id="Hh"></h3>
+            <p id="Hb"></p>
+            <div class="meta" id="Hm"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof">
+        <div class="wrap">
+          <div class="reveal">
+            <div class="stats">
+              <div class="stat">
+                <div class="v">&#8377;8,500 Cr</div>
+                <div class="l">Closed, off-market</div>
+              </div>
+              <div class="stat">
+                <div class="v">14</div>
+                <div class="l">Representing now</div>
+              </div>
+              <div class="stat">
+                <div class="v">18 yrs</div>
+                <div class="l">In Lutyens' Delhi</div>
+              </div>
+              <div class="stat">
+                <div class="v">1 : 1</div>
+                <div class="l">Clients at a time</div>
+              </div>
+            </div>
+          </div>
+          <div class="reveal">
+            <p class="quote">
+              &ldquo;They found us a home that wasn't for sale, then handed it
+              back finished. The most discreet people we've worked with in this
+              city.&rdquo;
+            </p>
+            <div class="quoter">
+              <div class="mono">AK</div>
+              <div class="t">
+                <b>A. Kothari</b>Client &middot; Prithviraj Road
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta wrap">
+        <div class="reveal">
+          <span class="kick">A conversation, in confidence</span>
+          <h2 style="margin-top: 20px">Tell us the home you have in mind.</h2>
+          <p>
+            Buying, selling quietly, or reimagining a residence you already own
+            &mdash; it begins with a private conversation.
+          </p>
+          <a class="btn" data-go="office"
+            >Request a private viewing
+            <svg class="arrow" viewBox="0 0 20 10" fill="none">
+              <path
+                d="M0 5h18M14 1l4 4-4 4"
+                stroke="currentColor"
+                stroke-width="1.3"
+              /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== RESIDENCES ===================== -->
+    <main class="page" id="residences">
+      <section class="phead wrap">
+        <div class="phead-row">
+          <div>
+            <span class="kick reveal">The register</span>
+            <h1 class="reveal">Residences</h1>
+          </div>
+          <p class="reveal">
+            A working shortlist of homes we currently represent across Lutyens'
+            Delhi. Several are shown only on enquiry &mdash; the register below
+            is what we can name in public.
+          </p>
+        </div>
+      </section>
+      <div class="wrap">
+        <div class="filter reveal">
+          <button class="chip on" data-zone="all" onclick="filterRes(this)">
+            All addresses
+          </button>
+          <button class="chip" data-zone="prithviraj" onclick="filterRes(this)">
+            Prithviraj Road
+          </button>
+          <button class="chip" data-zone="amrita" onclick="filterRes(this)">
+            Amrita Shergill Marg
+          </button>
+          <button class="chip" data-zone="golf" onclick="filterRes(this)">
+            Golf Links
+          </button>
+          <button class="chip" data-zone="jorbagh" onclick="filterRes(this)">
+            Jor Bagh
+          </button>
+          <button class="chip" data-zone="tughlak" onclick="filterRes(this)">
+            Tughlak Road
+          </button>
+        </div>
+        <div class="res-list">
+          <div class="res-row reveal" data-zone="amrita" data-go="office">
+            <div class="rimg">
+              <img src="image-6" alt="" />
+            </div>
+            <div>
+              <div class="rname">The Windsor House</div>
+              <div class="rloc">Amrita Shergill Marg</div>
+              <div class="rspecs2">
+                <span><b>4</b> bed</span><span><b>12,000</b> sq ft</span
+                ><span><b>Private</b> lawns</span
+                ><span><b>Turnkey</b> option</span>
+              </div>
+            </div>
+            <div class="rprice">
+              <div class="pv">On application</div>
+              <div class="pl">Off-market</div>
+            </div>
+          </div>
+          <div class="res-row reveal" data-zone="prithviraj" data-go="office">
+            <div class="rimg">
+              <img src="image-8" alt="" />
+            </div>
+            <div>
+              <div class="rname">Prithviraj House</div>
+              <div class="rloc">Prithviraj Road</div>
+              <div class="rspecs2">
+                <span><b>5</b> bed</span><span><b>14,000</b> sq ft</span
+                ><span><b>Gated</b> compound</span
+                ><span><b>Heritage</b> block</span>
+              </div>
+            </div>
+            <div class="rprice">
+              <div class="pv">&#8377;350 Cr</div>
+              <div class="pl">Guide</div>
+            </div>
+          </div>
+          <div class="res-row reveal" data-zone="golf" data-go="office">
+            <div class="rimg">
+              <img src="image-9" alt="" />
+            </div>
+            <div>
+              <div class="rname">Golf Links Residence</div>
+              <div class="rloc">Golf Links</div>
+              <div class="rspecs2">
+                <span><b>4</b> bed</span><span><b>6,800</b> sq ft</span
+                ><span><b>Park</b> aspect</span
+                ><span><b>Full</b> bungalow</span>
+              </div>
+            </div>
+            <div class="rprice">
+              <div class="pv">&#8377;185 Cr</div>
+              <div class="pl">Guide</div>
+            </div>
+          </div>
+          <div class="res-row reveal" data-zone="jorbagh" data-go="office">
+            <div class="rimg">
+              <img src="image-5.jpg" alt="" />
+            </div>
+            <div>
+              <div class="rname">Jor Bagh House</div>
+              <div class="rloc">Jor Bagh</div>
+              <div class="rspecs2">
+                <span><b>3</b> bed</span><span><b>5,400</b> sq ft</span
+                ><span><b>Garden</b>-facing</span><span><b>New build</b></span>
+              </div>
+            </div>
+            <div class="rprice">
+              <div class="pv">&#8377;95 Cr</div>
+              <div class="pl">Guide</div>
+            </div>
+          </div>
+          <div class="res-row reveal" data-zone="tughlak" data-go="office">
+            <div class="rimg">
+              <img src="image-2.jpg" alt="" />
+            </div>
+            <div>
+              <div class="rname">Tughlak Lane Estate</div>
+              <div class="rloc">Tughlak Road</div>
+              <div class="rspecs2">
+                <span><b>4</b> bed</span><span><b>9,200</b> sq ft</span
+                ><span><b>Tree-lined</b></span
+                ><span><b>Concierge</b></span>
+              </div>
+            </div>
+            <div class="rprice">
+              <div class="pv">On application</div>
+              <div class="pl">Off-market</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section class="cta wrap">
+        <div class="reveal">
+          <span class="kick">Not seeing it here?</span>
+          <h2 style="margin-top: 20px">The best homes are never listed.</h2>
+          <p>
+            Tell us the street, the aspect, the feeling you're after. We'll go
+            and find it &mdash; quietly.
+          </p>
+          <a class="btn" data-go="office"
+            >Request a private viewing
+            <svg class="arrow" viewBox="0 0 20 10" fill="none">
+              <path
+                d="M0 5h18M14 1l4 4-4 4"
+                stroke="currentColor"
+                stroke-width="1.3"
+              /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== DESIGN STUDIO ===================== -->
+    <main class="page" id="studio">
+      <section class="phead wrap">
+        <div class="phead-row">
+          <div>
+            <span class="kick reveal">In-house interiors</span>
+            <h1 class="reveal">Design Studio</h1>
+          </div>
+          <p class="reveal">
+            The half of Lutyens' Delhi that begins after the keys change hands
+            &mdash; architecture, interiors and furnishing, taken to a home you
+            can move straight into.
+          </p>
+        </div>
+      </section>
+      <section class="manifesto wrap">
+        <div class="mani-grid">
+          <p class="reveal">
+            We don't decorate rooms. We resolve the way a home holds light, air
+            and a life.
+          </p>
+          <div class="side reveal">
+            Every project starts with the building itself &mdash; its aspect,
+            its bones, the garden it opens onto &mdash; before a single finish
+            is chosen. The result is a home that feels inevitable, not styled.
+          </div>
+        </div>
+      </section>
+      <section class="services wrap">
+        <span class="kick reveal" style="display: block; margin-bottom: 8px"
+          >What the studio does</span
+        >
+        <div class="reveal">
+          <div class="svc">
+            <span class="sn">01</span>
+            <h4>Architecture &amp; layout</h4>
+            <p>
+              Re-planning a purchased home around light and view &mdash;
+              reworking walls, aspect and flow before finishes are considered.
+            </p>
+          </div>
+          <div class="svc">
+            <span class="sn">02</span>
+            <h4>Interiors &amp; finishes</h4>
+            <p>
+              Materials, joinery, stone and light designed as one language,
+              detailed and delivered by our own team.
+            </p>
+          </div>
+          <div class="svc">
+            <span class="sn">03</span>
+            <h4>Furnishing &amp; turnkey</h4>
+            <p>
+              Sourced, commissioned and installed &mdash; so the home is
+              complete, down to the last object, the day you arrive.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="project wrap">
+        <div class="res-head reveal">
+          <div>
+            <span class="kick">Selected project</span>
+            <h2
+              style="
+                font-family: var(--disp);
+                font-size: clamp(28px, 4vw, 44px);
+                margin-top: 14px;
+              "
+            >
+              A Lutyens bungalow, brought back to light.
+            </h2>
+          </div>
+          <div
+            style="
+              font-size: 12px;
+              font-weight: 500;
+              letter-spacing: 0.1em;
+              text-transform: uppercase;
+              color: var(--muted);
+              align-self: flex-end;
+            "
+          >
+            Golf Links &middot; 6,800 sq ft
+          </div>
+        </div>
+        <div class="ba reveal">
+          <figure>
+            <img src="image-2.jpg" alt="Before" />
+            <figcaption>Before</figcaption>
+          </figure>
+          <figure>
+            <img src="image-3.jpg" alt="After" />
+            <figcaption>After &middot; Studio</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="cta wrap">
+        <div class="reveal">
+          <span class="kick">Already own the home?</span>
+          <h2 style="margin-top: 20px">Let the studio make it yours.</h2>
+          <p>
+            We take on a small number of standalone interior commissions each
+            year, alongside our acquisition clients.
+          </p>
+          <a class="btn" data-go="office"
+            >Start a studio conversation
+            <svg class="arrow" viewBox="0 0 20 10" fill="none">
+              <path
+                d="M0 5h18M14 1l4 4-4 4"
+                stroke="currentColor"
+                stroke-width="1.3"
+              /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== THE OFFICE ===================== -->
+    <main class="page" id="office">
+      <section class="phead wrap">
+        <div class="phead-row">
+          <div>
+            <span class="kick reveal">In confidence</span>
+            <h1 class="reveal">The Office</h1>
+          </div>
+          <p class="reveal">
+            Every enquiry is read by a partner, not a form. Tell us a little,
+            and we'll arrange a private conversation at a time that suits you.
+          </p>
+        </div>
+      </section>
+      <section class="office wrap">
+        <div class="office-grid">
+          <div class="reveal">
+            <h3
+              style="
+                font-family: var(--disp);
+                font-size: 34px;
+                margin-bottom: 24px;
+              "
+            >
+              Speak with a partner
+            </h3>
+            <div class="spec">
+              <div class="r">
+                <span>By appointment</span
+                ><span>Prithviraj Road, New Delhi</span>
+              </div>
+              <div class="r">
+                <span>Telephone</span><span>+91 11 4100 0000</span>
+              </div>
+              <div class="r">
+                <span>Private line</span><span>office@lutyensdelhi.in</span>
+              </div>
+              <div class="r">
+                <span>Hours</span><span>Mon&ndash;Sat, by arrangement</span>
+              </div>
+            </div>
+          </div>
+          <div class="reveal">
+            <form onsubmit="return demoForm(event);">
+              <label class="field"
+                ><span>Your name</span><input required
+              /></label>
+              <label class="field"
+                ><span>Email or phone</span><input required
+              /></label>
+              <label class="field"
+                ><span>What are you looking for?</span
+                ><textarea rows="4"></textarea>
+              </label>
+              <button class="btn" type="submit">
+                Request a private viewing
+                <svg class="arrow" viewBox="0 0 20 10" fill="none">
+                  <path
+                    d="M0 5h18M14 1l4 4-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.3"
+                  />
+                </svg>
+              </button>
+              <p style="font-size: 12px; color: var(--muted); margin-top: 14px">
+                Demo form &mdash; wired to Formspree on the live build.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-top">
+          <div>
+            <div class="logo" data-go="home">Lutyens'<b>&thinsp;Delhi</b></div>
+            <p class="foot-blurb">
+              A private property office and interiors studio, representing a
+              shortlist of Lutyens' Delhi's finest bungalows and estates, by
+              introduction.
+            </p>
+          </div>
+          <div class="fcol">
+            <h5>Explore</h5>
+            <a data-go="home">Home</a><a data-go="residences">Residences</a
+            ><a data-go="studio">Design Studio</a
+            ><a data-go="office">The Office</a>
+          </div>
+          <div class="fcol">
+            <h5>Office</h5>
+            <a>Prithviraj Road, New Delhi</a><a>+91 11 4100 0000</a
+            ><a>office@lutyensdelhi.in</a>
+          </div>
+        </div>
+        <div class="foot-bot">
+          <span>&copy; 2025 Lutyens' Delhi. By appointment only.</span
+          ><span
+            >Embedded placeholder imagery &mdash; swap for real photography; no
+            identifiable people used.</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const pages = ["home", "residences", "studio", "office"];
+      function showPage(id) {
+        if (!pages.includes(id)) return;
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.toggle("active", p.id === id));
+        document
+          .querySelectorAll(".links a")
+          .forEach((a) => a.classList.toggle("active", a.dataset.go === id));
+        window.scrollTo({ top: 0, behavior: "auto" });
+        requestAnimationFrame(() => revealIn(document.getElementById(id)));
+      }
+      document.addEventListener("click", (e) => {
+        const t = e.target.closest("[data-go]");
+        if (t) {
+          e.preventDefault();
+          showPage(t.dataset.go);
+        }
+      });
+
+      const DATA = [
+        {
+          t: "Where it starts",
+          h: "A conversation, not an enquiry form.",
+          b: "Most of our clients arrive by introduction. The first meeting is private, unhurried and without obligation \u2014 we listen for the street, the aspect and the feeling you're after long before anything is shown.",
+          m: [
+            ["1 : 1", "Clients at a time"],
+            ["By referral", "How most begin"],
+          ],
+        },
+        {
+          t: "What you're shown",
+          h: "Only what genuinely fits \u2014 including what isn't for sale.",
+          b: "We present a short, considered list rather than a catalogue. Some of it never reaches a portal: homes we know are quietly available because we know the people who own them.",
+          m: [
+            ["14", "Homes representing"],
+            ["Off-market", "Where the best trade"],
+          ],
+        },
+        {
+          t: "How it ends",
+          h: "Keys in one hand, a finished home in the other.",
+          b: "When you'd like it, our studio takes the residence from purchase to fully realised \u2014 architecture, finishes and furnishing \u2014 so nothing about the move is left for you to chase.",
+          m: [
+            ["Turnkey", "Move-in ready"],
+            ["One office", "Start to finish"],
+          ],
+        },
+      ];
+      function setStage(pfx, i) {
+        document
+          .querySelectorAll("#flow .stage")
+          .forEach((s) => s.classList.toggle("on", +s.dataset.i === i));
+        const d = DATA[i];
+        document.getElementById(pfx + "t").textContent = d.t;
+        document.getElementById(pfx + "h").textContent = d.h;
+        document.getElementById(pfx + "b").textContent = d.b;
+        document.getElementById(pfx + "m").innerHTML = d.m
+          .map(
+            (x) =>
+              `<div><div class="v">${x[0]}</div><div class="l">${x[1]}</div></div>`,
+          )
+          .join("");
+        const p = document.getElementById("pane" + pfx);
+        p.classList.remove("swap");
+        void p.offsetWidth;
+        p.classList.add("swap");
+        document.getElementById("fill" + pfx).style.height =
+          `calc((100% - 28px) * ${[0, 0.5, 1][i]})`;
+      }
+      setStage("H", 0);
+
+      function filterRes(chip) {
+        document
+          .querySelectorAll("#residences .chip")
+          .forEach((c) => c.classList.remove("on"));
+        chip.classList.add("on");
+        const z = chip.dataset.zone;
+        document.querySelectorAll("#residences .res-row").forEach((r) => {
+          r.style.display = z === "all" || r.dataset.zone === z ? "" : "none";
+        });
+      }
+      function demoForm(e) {
+        e.preventDefault();
+        e.target.innerHTML =
+          '<p style="font-family:var(--disp);font-size:26px">Thank you \u2014 a partner will be in touch shortly.</p>';
+        return false;
+      }
+      function cycleMenu() {
+        const i = pages.indexOf(document.querySelector(".page.active").id);
+        showPage(pages[(i + 1) % pages.length]);
+      }
+
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+      function revealIn(scope) {
+        const h = window.innerHeight;
+        scope.querySelectorAll(".reveal").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < h * 1.05) el.classList.add("in");
+          else io.observe(el);
+        });
+      }
+      revealIn(document.getElementById("home"));
+    </script>
+  </body>
+</html>
